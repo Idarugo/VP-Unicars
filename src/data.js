@@ -276,6 +276,7 @@ const basePortafolio = [
 // Videos de la pantalla /videos (TV del local)
 // Tecnología y seguridad: videos cortos verticales (en /public/clips, con su póster .jpg)
 const baseTecnologia = [
+  ['antipiquete', 'Antipiquete para parabrisas', 'Lámina nanocerámica: frena el piquete y rechaza el calor.', 'Nuevo'],
   ['pantalla-android', 'Pantallas Android', 'Pantallas táctiles grandes, con cámara, GPS y apps.', 'Multimedia'],
   ['carplay', 'Apple CarPlay y Android Auto', 'Tu celular en la pantalla del auto: mapas, música y llamadas.', 'Multimedia'],
   ['camara-retroceso', 'Cámara de retroceso', 'Estaciona con guías en pantalla, sin adivinar.', 'Seguridad'],
@@ -298,6 +299,7 @@ const baseVideosTv = [
   { id: 'tv-tecnologia', titulo: 'Tecnología y seguridad', video: '/tv/vp-tecnologia.mp4' },
   { id: 'tv-antes-despues', titulo: 'Antes y después · Audi A4', video: '/tv/vp-antes-despues.mp4' },
   { id: 'tv-ppf-interior', titulo: 'PPF interior · Mazda CX-30', video: '/tv/vp-ppf-interior.mp4' },
+  { id: 'tv-antipiquete', titulo: 'Antipiquete nanocerámico · producto nuevo', video: '/tv/vp-antipiquete.mp4' },
   { id: 'tv-nueva-web', titulo: 'Visita la nueva web · QR', video: '/tv/vp-nueva-web.mp4' },
 ]
 
@@ -351,7 +353,7 @@ const baseFaqs = [
   },
   {
     q: '¿Qué otros servicios tienen?',
-    a: 'Además de polarizado y PPF, instalamos pantallas Android y Apple CarPlay, cámaras de retroceso, alarmas e inmovilizadores, audio, luces LED y cielo estrellado. También hacemos electricidad automotriz, grabado de patentes, branding de flotas, polarizado náutico y ahumado de micas de moto. Todo se cotiza por nuestro WhatsApp.',
+    a: 'Además de polarizado y PPF, tenemos lámina antipiquete nanocerámica para el parabrisas e instalamos pantallas Android y Apple CarPlay, cámaras de retroceso, alarmas e inmovilizadores, audio, luces LED y cielo estrellado. También hacemos electricidad automotriz, grabado de patentes, branding de flotas, polarizado náutico y ahumado de micas de moto. Todo se cotiza por nuestro WhatsApp.',
   },
   {
     q: '¿Atienden a domicilio?',
