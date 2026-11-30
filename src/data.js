@@ -45,7 +45,7 @@ const baseStats = [
   { id: 'uv', valor: 99, prefijo: '', sufijo: '%', label: 'Protección UV', icono: 'sol' },
 ]
 
-// foto: '/fotos/archivo.jpg' (opcional)
+// foto: '/fotos/archivo.jpg' (opcional) · video: '/clips/archivo.mp4' (opcional, se reproduce en silencio y usa la foto de portada)
 const baseServicios = [
   {
     id: 'ppf',
@@ -110,6 +110,7 @@ const baseServicios = [
   {
     id: 'arquitectonico',
     foto: '/fotos/hogar-espejo-madera.webp',
+    video: '/clips/polarizado-espejo.mp4',
     num: '06',
     titulo: 'Arquitectónico',
     sub: 'Hogar · Oficinas · Locales',
@@ -299,6 +300,7 @@ const baseVideosTv = [
   { id: 'tv-tecnologia', titulo: 'Tecnología y seguridad', video: '/tv/vp-tecnologia.mp4' },
   { id: 'tv-antes-despues', titulo: 'Antes y después · Audi A4', video: '/tv/vp-antes-despues.mp4' },
   { id: 'tv-ppf-interior', titulo: 'PPF interior · Mazda CX-30', video: '/tv/vp-ppf-interior.mp4' },
+  { id: 'tv-polarizado-espejo', titulo: 'Polarizado espejo en casa · máxima privacidad', video: '/tv/vp-polarizado-espejo.mp4' },
   { id: 'tv-antipiquete', titulo: 'Antipiquete nanocerámico · producto nuevo', video: '/tv/vp-antipiquete.mp4' },
   { id: 'tv-nueva-web', titulo: 'Visita la nueva web · QR', video: '/tv/vp-nueva-web.mp4' },
 ]
@@ -415,7 +417,7 @@ export function aplicarContenido(c = {}) {
   negocio.mapaLink = `https://maps.google.com/?q=${lugar}`
 
   reemplazar(servicios, seccion(c, 'servicios').map((s, i) => ({
-    ...s, num: String(i + 1).padStart(2, '0'), tags: s.tags || [], foto: urlFoto(s.foto),
+    ...s, num: String(i + 1).padStart(2, '0'), tags: s.tags || [], foto: urlFoto(s.foto), video: s.video ? urlFoto(s.video) : undefined,
   })))
   reemplazar(masServicios, seccion(c, 'masServicios').map((s) => ({ ...s, foto: urlFoto(s.foto) })))
   reemplazar(autos, seccion(c, 'autos').map((a) => a.nombre))

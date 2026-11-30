@@ -12,6 +12,17 @@ export default function Services() {
   const root = useRef(null)
   const track = useRef(null)
 
+  // Los videos de las tarjetas se reproducen solo mientras están en pantalla
+  useEffect(() => {
+    const quieto = window.matchMedia('(prefers-reduced-motion: reduce)').matches
+    const io = new IntersectionObserver((entradas) => entradas.forEach(({ target: v, isIntersecting }) => {
+      if (isIntersecting && !quieto) v.play().catch(() => {})
+      else v.pause()
+    }), { threshold: 0.35 })
+    root.current.querySelectorAll('.service-media video').forEach((v) => io.observe(v))
+    return () => io.disconnect()
+  }, [])
+
   useEffect(() => {
     const mm = gsap.matchMedia()
     mm.add('(min-width: 900px)', () => {
@@ -70,7 +81,9 @@ export default function Services() {
                 <span className="service-sub">{s.sub}</span>
               </div>
               <div className="service-media">
-                {s.foto ? <img src={s.foto} alt={s.titulo} loading="lazy" /> : <ServiceArt art={s.art} />}
+                {s.video
+                  ? <video src={s.video} poster={s.foto} muted loop playsInline preload="none" aria-label={s.titulo} />
+                  : s.foto ? <img src={s.foto} alt={s.titulo} loading="lazy" /> : <ServiceArt art={s.art} />}
               </div>
               <h3>{s.titulo}</h3>
               <p>{s.texto}</p>
